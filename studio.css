@@ -1,0 +1,137 @@
+/* The controls keep their UI typeface while the portfolio responds to the choices. */
+#review small{display:none}
+#review .customise{background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent)}
+body[data-motion=calm] *,body[data-motion=calm] *::before,body[data-motion=calm] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body[data-motion=calm] .reveal{opacity:1;transform:none}
+body[data-edge=soft]{--corners:9px}
+body[data-edge=pill]{--corners:100px}
+.btn,#review .all,#review .reviewTools button,.studioSample b{border-radius:var(--corners,0)}
+#app p,.details p,.garmentDetails p,.studioSample span{font-family:var(--reading)}
+#app p,.details p,.garmentDetails p{font-size:var(--reading-size)}
+body[data-body=book] #app p,body[data-body=book] .details p,body[data-body=book] .garmentDetails p{font-size:calc(var(--reading-size) * 1.18)}
+body[data-body=original] .albumIntro #albumCopy{font-family:'Cormorant Garamond',serif;font-size:calc(var(--reading-size) * 1.37)}
+body[data-body=original] .story p{font-size:calc(var(--reading-size) * 1.1)}
+body[data-body=original] .sequence p{font-size:clamp(var(--reading-size),1.1vw,1.3rem)}
+body[data-font=moda] .headline h1,body[data-font=classic] .headline h1{font-size:min(8.2vw,13vh);line-height:1.03}
+body[data-font=moda] .albumIntro h1{font-size:5.8vw;line-height:1.08}
+body[data-font=narrow] .headline h1,body[data-font=narrow] .albumIntro h1{font-size:min(9.7vw,15vh)}
+body[data-font=narrow] :is(h1,h2,h3){letter-spacing:-.02em}
+body:is([data-font=moda],[data-font=classic],[data-font=serif]) :is(.cinCopy,.indexTitle) h1{font-size:11vw;font-weight:400}
+body:is([data-font=moda],[data-font=classic]) .sequence h1{font-size:5.4vw}
+body[data-font=narrow] .sequence h1{font-size:5.8vw}
+body.tinted #tools [aria-pressed=true],body.tinted .filters [aria-pressed=true]{color:var(--pop)}
+body.tinted .runwayControls .kicker,body.tinted .outfitTitle .kicker{color:var(--room-trim)}
+body.tinted .cinema{background:var(--base)}
+body.tinted .cinema:after{background:linear-gradient(transparent 26%,color-mix(in srgb,var(--base) 78%,#0003) 96%)}
+body.tinted .cinema .cinCopy .kicker{color:var(--bright)}
+body.tinted .cinema .cinCopy .under{color:white}
+body.tinted .thumbs [aria-pressed=true]{outline-color:var(--pop)}
+body.tinted :is(.headline .light,.btn.wholeLook){background:var(--pop);color:var(--surface)}
+body.tinted .pin:not(.active){background:var(--mist);color:var(--base)}
+body.tinted[data-contrast=light] .landing header{background:linear-gradient(var(--surface),color-mix(in srgb,var(--surface) 80%,transparent))}
+body.tinted[data-contrast=dark] .landing header{background:linear-gradient(color-mix(in srgb,var(--surface) 82%,transparent),transparent)}
+body.tinted[data-contrast=light] .coverPic:after{background:linear-gradient(90deg,var(--surface),transparent 45%),linear-gradient(transparent 55%,var(--surface))}
+body.tinted dialog:not(.movie){--ink:var(--foreground);color:var(--foreground);background:var(--surface);--room-trim:var(--pop);color-scheme:light}
+body.tinted[data-contrast=dark] dialog:not(.movie){color-scheme:dark}
+body.tinted dialog:not(.movie) .btn{color:var(--surface);background:var(--pop)}
+body.tinted dialog .shareList input{color:var(--foreground);background:color-mix(in srgb,currentColor 10%,var(--surface))}
+body.tinted dialog select{background:var(--surface);color:var(--foreground);appearance:auto}
+body.tinted dialog textarea{border-color:var(--line)}
+body.tinted dialog .zoomPiece i{color:#222}
+body.tinted .close{color:var(--foreground);background:var(--surface)}
+body.tinted .albumCover .print em{color:#38241b}
+body.tinted :focus-visible{outline-color:var(--pop)}
+dialog.preferences{width:min(460px,100%);overflow:hidden;max-width:100vw;border:0}
+dialog.preferences .close{position:absolute;top:10px;right:12px;float:none;margin:0;box-shadow:none}
+.studio{height:100%;display:flex;flex-direction:column;--pad:clamp(18px,5vw,30px);--tint:color-mix(in srgb,var(--accent) 10%,transparent);--rule:color-mix(in srgb,currentColor 19%,transparent)}
+.studioHead{padding:26px var(--pad) 16px}
+.studioHead .kicker{font-size:.68rem;color:var(--accent);letter-spacing:.16em}
+.studio .studioHead h2{font:2.6rem/1 'Instrument Serif',Georgia,serif;margin-top:9px}
+.studioSample{display:flex;margin:0 var(--pad);gap:18px;background:var(--tint);align-items:center;min-height:112px}
+.studioSample img{width:91px;aspect-ratio:4/5;position:relative;object-fit:cover}
+.studioSample>div{padding:10px 8px 10px 0}
+.studioSample strong{display:block;font:400 1.72rem/1.02 var(--sample-font);letter-spacing:-.035em}
+.studioSample span{display:block;font-size:calc(var(--reading-size)*.79);margin:6px 0 10px}
+.studioSample b{background:var(--accent);color:var(--on-accent);font-size:.58rem;display:inline-block;text-transform:uppercase;letter-spacing:.07em;padding:6px 10px}
+.studioTabs{display:flex;padding:0 var(--pad);gap:26px;border-bottom:1px solid var(--rule);margin-top:10px}
+.studioTabs button{font-size:.88rem;font-weight:500;min-height:46px;border-bottom:2px solid transparent}
+.studioTabs button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:700}
+.studioBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 var(--pad) 15px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.studioBody section{animation:fade .24s ease-out}
+.studio h4{font-size:.88rem;margin:21px 0 12px}
+.studio .prefGrid{gap:6px}
+.studio .prefGrid button{font-size:.8rem;border:1px solid var(--rule);position:relative;border-radius:5px;min-height:41px}
+.studio .prefGrid button[aria-pressed=true]{background:var(--tint);border-color:var(--accent)}
+.studio .palettes{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.studio .palettes button{gap:6px;height:62px;padding:6px 0;font-size:.73rem}
+.studio .palettes i{width:40px;height:19px;border-radius:20px;background:linear-gradient(110deg,var(--a) 45%,var(--b) 46% 72%,var(--c) 73%);border:1px solid #8886}
+.studio .palettes [aria-pressed=true]::after{content:'✓';position:absolute;top:0;right:4px;font-weight:700;color:var(--accent)}
+.studio .typefaces,.twoWays{grid-template-columns:1fr 1fr}
+.studio .typefaces button{min-height:49px;font-size:.89rem;text-wrap:balance}
+.studio .typefaces button[data-val=classic],.studio .typefaces button[data-val=book]{font-size:1rem;line-height:1.1}
+.studio .typefaces button[data-val=serif],.studio .typefaces button[data-val=narrow]{font-size:1.14rem}
+.studio .threeWays{grid-template-columns:repeat(3,minmax(0,1fr))}
+.studio .edgeChoices button:first-child{border-radius:0}
+.studio .edgeChoices button:last-child{border-radius:80px}
+.studio .edgeChoices button:nth-child(2){border-radius:10px}
+.studioHint{font-size:.84rem;opacity:.8}
+.studio .customRow,.customRow label,.studioFoot,.studioFoot button{display:flex;align-items:center;gap:10px}
+.studio .customRow{font-size:.84rem;margin:18px 0 3px}
+.customRow label,.customRow input{cursor:pointer}
+.customRow input{appearance:none;padding:0;background:none;border:0;width:38px;height:36px}
+.customRow input::-webkit-color-swatch{border:1px solid #9998;border-radius:4px}
+.customRow output{margin-left:auto;opacity:.8;font-size:.78rem}
+.customRow .under{font-size:.78rem}.customRow button:disabled{opacity:.4;cursor:default}
+.studio .applyAll{display:block;width:100%;padding:12px;margin-top:16px;border:1px solid var(--rule);font-weight:600;font-size:.85rem}
+.studio .applyAll:hover{background:var(--tint);opacity:1}
+.studioStatus{display:block;text-align:center;font-size:.78rem;margin-top:5px}
+.studioFoot{justify-content:space-between;border-top:1px solid var(--rule);padding:15px var(--pad) max(15px,env(safe-area-inset-bottom));background:var(--bar-bg);font-size:.88rem;font-weight:600}
+.studioFoot button{min-height:42px}
+.studioFoot svg{width:18px;height:18px}
+.studioFoot .btn{min-width:108px;padding:10px 24px;background:var(--accent);color:var(--on-accent)}
+@media(max-width:700px){
+ body:is([data-font=moda],[data-font=classic]) .headline h1{font-size:min(16.25vw,9svh)}
+ body:is([data-font=moda],[data-font=classic]) .albumIntro h1{font-size:12.2vw}
+ body[data-font=narrow] .headline h1,body[data-font=narrow] .albumIntro h1{font-size:min(19.8vw,10svh)}
+ body:is([data-font=moda],[data-font=classic],[data-font=serif]) :is(.cinCopy,.indexTitle) h1{font-size:15.4vw}
+ body:is([data-font=moda],[data-font=classic],[data-font=narrow]) .sequence h1{font-size:10vw}
+ body[data-body=original] .albumIntro #albumCopy{font-size:calc(var(--reading-size)*1.1)}
+ body.tinted[data-contrast=light] .coverPic:after{background:linear-gradient(0deg,var(--surface),color-mix(in srgb,var(--surface) 89%,transparent) 27%,transparent 63%)}
+ body.tinted[data-contrast=dark] .coverPic:after{background:linear-gradient(0deg,var(--surface),color-mix(in srgb,var(--surface) 80%,transparent) 30%,transparent 60%)}
+ .studioHead{padding:20px var(--pad) 14px}
+ .studio .studioHead h2{font-size:2.35rem}
+ .studioSample{min-height:94px;gap:12px}
+ .studioSample img{width:78px}
+ .studioSample strong{font-size:1.45rem}
+ .studioSample span{margin:3px 0 6px}
+ .studio .palettes button{font-size:.68rem}
+}
+@media(max-width:660px){
+ #review .reviewTools button{display:flex;flex-direction:column;gap:1px;background:transparent;width:38px}
+ #review small{display:block;opacity:1;font-size:.6rem;margin:0}
+}
+@media(max-width:369px){
+ #review .reviewTools button{width:32px}
+ #review .change button[data-design]{width:34px}
+ #review .designName{width:102px}
+ #review .designName b{font-size:11px}
+ .studio .palettes{gap:4px}
+ .studio .palettes button{font-size:.62rem}
+ .studio .palettes i{width:32px}
+}
+@media(max-height:760px){
+ .studioHead{padding-block:24px 14px}
+ .studio .studioHead h2{font-size:1.9rem}
+ .studioSample{min-height:82px}
+ .studioSample img{width:72px}
+ .studioSample strong{font-size:1.4rem}
+ .studioSample span{margin:2px 0 4px}
+ .studioTabs{margin-top:5px}
+ .studioTabs button{min-height:40px}
+ .studioFoot{padding-block:10px}
+}
+@media(max-height:500px){
+ .studioSample,.studioHead .kicker{display:none}
+ .studioHead{padding-block:10px 0}
+}
+
