@@ -77,7 +77,7 @@ const edges={original:'Square',soft:'Soft',pill:'Round'}
 const motions={original:'Standard',calm:'Reduced'}
 const nativeStyle={tone:'original',type:'original',scheme:'original',body:'original',size:'original',edge:'original',motion:'original',accent:'original'}
 const choicesByKey={tone:colours,type:fonts,scheme:schemes,body:reading,size:sizes,edge:edges,motion:motions}
-let designStyle,sharedStyle=null,wasAutoPlaying=false
+let designStyle,sharedStyle=null
 const localPrefs={}
 const systemDark=matchMedia('(prefers-color-scheme: dark)')
 const reduceMotion=()=>reduced.matches||designStyle?.motion==='calm'
@@ -146,7 +146,7 @@ function paint(){
  const values={'--personal-font':"'"+fonts[type]+"', serif",'--reading':txtFont,'--surface':surface,'--foreground':darkPage?pale:dark,'--pop':pop,'--base':dark,'--bright':accessibleAccent(pick,dark,true),'--mist':pale,'--reading-size':({compact:'.93rem',original:'1rem',large:'1.16rem'})[size]}
  for(const [key,value] of Object.entries(values))body.style.setProperty(key,value)
  $('meta[name=theme-color]').content=getComputedStyle($('#review')).backgroundColor
- if($('.preferences'))refreshStudio()
+ if($('#accentPicker'))refreshStudio()
 }
 function opts(k,list,renderLabel=v=>v){
  return Object.entries(list).map(([v,label])=>`<button data-pref="${k}" data-val="${v}" aria-pressed="${designStyle[k]===v}">${renderLabel(label,v)}</button>`).join('')

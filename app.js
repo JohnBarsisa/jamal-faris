@@ -99,7 +99,7 @@ function show(title,content,klass=''){
  modal.scrollTop=0;$('.close').focus({preventScroll:true})
 }
 function close(){
- modal.close();modal.innerHTML='';document.body.classList.remove('locked')
+ modal.close();modal.innerHTML='';modal.className='';document.body.classList.remove('locked')
  if(wasPlaying&&$('#campaign')&&!reduceMotion())$('#campaign').play().catch(()=>{})
  wasPlaying=false
 }
